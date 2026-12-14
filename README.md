@@ -18,32 +18,44 @@
 - **Native Windows Integration:** Quick Open (`Ctrl+K`), import `.md`/`.txt` files, export to `.md` or `.html`, and reliable native Windows clipboard support.
 
 ### 2. Encrypted Vault (`Ctrl+4`)
+![App Screenshot](screenshots/08.png)
+
 - **AES-256-GCM + PBKDF2-SHA256:** Password-protected private notes stored encrypted on disk in `data/vault_encrypted.json`.
 - **Encrypted Media & Files:** Upload images, videos, audio, and files directly inside encrypted notes — encrypted into `data/encrypted_files/*.enc` and decrypted in memory only while unlocked.
 - **Markdown Toolbar:** Full formatting toolbar including encrypted media embedding.
 - **Safe Reset:** 15-second countdown + final confirmation in Settings before deleting encrypted data.
 
 ### 3. Calendar (`Ctrl+2`)
+![App Screenshot](screenshots/02.png)
+
 - Monthly grid showing events and daily note activity.
 - **Recurring Events:** One-time, **Weekly** (pick specific weekdays), or **Monthly** events with per-date completion tracking.
 - **Upcoming Events Panel:** Nearest upcoming occurrences listed chronologically; click any item to jump to its date.
 - **Daily Notes:** Create a dated Markdown note directly for any selected day.
 
 ### 4. Habit Tracker (`Ctrl+3`)
+![App Screenshot](screenshots/03.png)
+
 - Rolling 7-day matrix with **Today** anchored on the right and future dates locked.
 - Active streaks (`🔥`), today's completion percentage, custom icons, and weekly targets.
 
 ### 5. AI Chat (`Ctrl+5`)
+![App Screenshot](screenshots/07.png)
+
 - **Local Ollama (Default):** Connects to `http://localhost:11434` to list local models and chat privately.
 - **Optional External/Custom APIs:** Configurable in Settings for OpenAI, Anthropic Claude, Google Gemini, or any OpenAI-compatible endpoint.
 - **Context & Actions:** Attach an individual note or an entire folder as context, copy replies, save answers to Notes or Encrypted Vault, or test/save generated HTML/JS/CSS code as a Mini App.
 
 ### 6. Mini Apps Studio & Runner (`Ctrl+6`)
+![App Screenshot](screenshots/04.png)
+
 - Run local HTML/CSS/JS web apps and HTML5 games (supports multi-file uploads, `.json`, images, `.sw`, and entire app folders).
 - **Independent Persistent Storage:** Every app gets its own folder (`data/apps/<app_id>/`) with automatic `localStorage` persistence (`localstorage.json`) plus `window.FolioApp` APIs (`getData`, `setData`, `listFiles`, `readFile`, `writeFile`, `deleteFile`).
 - Pin favorite apps, edit code, and run in a dark-themed desktop runner.
 
 ### 7. Files Vault (`Ctrl+7`)
+![App Screenshot](screenshots/06.png)
+
 - Store any file locally inside `files/`, organized with **Folders** and **Tags**.
 - Rename, download, delete, and preview **PDF**, **Images**, **Video**, **Audio**, **Markdown**, and **Text/Code** files.
 
