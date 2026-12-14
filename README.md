@@ -3,6 +3,8 @@
 **FolioNote** is a lightweight, 100% offline, privacy-first Windows desktop workspace inspired by **Notable**. It combines plain-text Markdown note-taking, an AES-256-GCM encrypted vault, a calendar with recurring events, a habit tracker, a local files vault, an AI chat workspace (Ollama + optional APIs), and a sandboxed mini-app runner in a single standalone `.exe`.
 
 **vibe coded with Antigravity**
+![App Screenshot](screenshots/01.png)
+
 ---
 
 ## Features
