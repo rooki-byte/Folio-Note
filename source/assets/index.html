@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FolioNote</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left App Rail -->
+    <nav class="app-rail" aria-label="Main navigation">
+      <div class="rail-top" id="railTabsContainer">
+        <div class="brand-mark" title="FolioNote — 100% Offline & Private">F</div>
+        <button class="rail-btn active" draggable="true" data-section="notes" title="Notes (Ctrl+1)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        </button>
+        <button class="rail-btn" draggable="true" data-section="calendar" title="Calendar (Ctrl+2)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </button>
+        <button class="rail-btn" draggable="true" data-section="habits" title="Habit Tracker (Ctrl+3)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        </button>
+        <button class="rail-btn" draggable="true" data-section="encrypted" title="Encrypted Vault (Ctrl+4)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        </button>
+        <button class="rail-btn" draggable="true" data-section="chat" title="AI Chat (Ctrl+5)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        </button>
+        <button class="rail-btn" draggable="true" data-section="apps" title="Mini Apps (Ctrl+6)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+        </button>
+        <button class="rail-btn" draggable="true" data-section="files" title="Files (Ctrl+7)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+        </button>
+      </div>
+      <div class="rail-bottom">
+        <button class="rail-btn" id="btnQuickOpen" title="Quick Open (Ctrl+K)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+        <button class="rail-btn" id="btnImportMd" title="Import Markdown Files">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        </button>
+        <button class="rail-btn" id="btnSettings" title="Settings & Local Vault">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
+    </nav>
+
+    <main class="main-area">
+      <!-- ── NOTES SECTION ─────────────────────────────────────────────────── -->
+      <section class="view-section active" id="section-notes">
+        <!-- Sidebar: Views, Folders, Labels -->
+        <aside class="notes-sidebar">
+          <div>
+            <div class="sidebar-group-header"><span>Library</span></div>
+            <div class="nav-list" id="libraryNav">
+              <button class="nav-item active" data-filter-type="all">
+                <span class="nav-item-left"><span>All Notes</span></span>
+                <span class="nav-count" id="countAll">0</span>
+              </button>
+              <button class="nav-item" data-filter-type="pinned">
+                <span class="nav-item-left"><span>Pinned</span></span>
+                <span class="nav-count" id="countPinned">0</span>
+              </button>
+              <button class="nav-item" data-filter-type="favorites">
+                <span class="nav-item-left"><span>Favorites</span></span>
+                <span class="nav-count" id="countFav">0</span>
+              </button>
+              <button class="nav-item" data-filter-type="trash">
+                <span class="nav-item-left"><span>Trash</span></span>
+                <span class="nav-count" id="countTrash">0</span>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <div class="sidebar-group-header">
+              <span>Folders</span>
+              <button class="mini-add-btn" id="btnNewFolder" title="New Folder">+</button>
+            </div>
+            <div class="nav-list" id="foldersNav"></div>
+          </div>
+
+          <div>
+            <div class="sidebar-group-header"><span>Labels</span></div>
+            <div class="nav-list" id="labelsNav"></div>
+          </div>
+        </aside>
+
+        <!-- Middle Note List -->
+        <div class="notes-list-pane">
+          <div class="list-header">
+            <div class="list-title-row">
+              <span class="list-title" id="currentFilterTitle">All Notes</span>
+              <button class="primary-btn" id="btnNewNote" title="New Note (Ctrl+N)">+ New</button>
+            </div>
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="text" class="search-input" id="noteSearchInput" placeholder="Search notes or #labels..." />
+            </div>
+          </div>
+          <div class="notes-scroll" id="notesListContainer"></div>
+        </div>
+
+        <!-- Right Editor / Preview -->
+        <div class="editor-pane" id="editorPane">
+          <div class="empty-state" id="editorEmptyState" style="display: none;">
+            <h3>No Note Selected</h3>
+            <p>Select a note from the list or press <strong>Ctrl + N</strong> to create a new Markdown note.</p>
+            <button class="primary-btn" id="btnEmptyNewNote">+ Create Note</button>
+          </div>
+
+          <div id="editorActiveContainer" style="display: flex; flex-direction: column; height: 100%;">
+            <div class="editor-topbar">
+              <div class="editor-topbar-left">
+                <select class="folder-select" id="noteFolderSelect" title="Note Folder"></select>
+                <div class="mode-segmented" id="editorModeGroup">
+                  <button class="mode-btn active" data-mode="split">Split</button>
+                  <button class="mode-btn" data-mode="edit">Edit</button>
+                  <button class="mode-btn" data-mode="preview">Preview</button>
+                </div>
+              </div>
+              <div class="editor-actions">
+                <button class="icon-btn" id="btnPinNote" title="Pin Note">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>
+                </button>
+                <button class="icon-btn" id="btnFavNote" title="Favorite Note">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                </button>
+                <button class="icon-btn" id="btnCopyNote" title="Copy Note Content">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                </button>
+                <button class="icon-btn" id="btnExportMd" title="Export as Markdown (.md)">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                </button>
+                <button class="icon-btn" id="btnExportHtml" title="Export as HTML">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                </button>
+                <button class="icon-btn" id="btnZenMode" title="Toggle Zen Mode (Ctrl+\)">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                </button>
+                <button class="icon-btn" id="btnRestoreNote" title="Restore from Trash" style="display:none; color:var(--emerald);">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+                </button>
+                <button class="icon-btn" id="btnTrashNote" title="Move to Trash">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="note-header-meta">
+              <input type="text" class="note-title-input" id="noteTitleInput" placeholder="Note title..." />
+              <div class="labels-bar" id="noteLabelsBar">
+                <input type="text" class="label-add-input" id="addLabelInput" list="allLabelsDatalist" placeholder="+ Add label (Enter)" />
+                <datalist id="allLabelsDatalist"></datalist>
+              </div>
+            </div>
+
+            <div class="md-toolbar" id="mdToolbar">
+              <button class="tb-btn" data-md="bold" title="Bold (Ctrl+B)">B</button>
+              <button class="tb-btn" data-md="italic" title="Italic (Ctrl+I)"><em>I</em></button>
+              <button class="tb-btn" data-md="strike" title="Strikethrough"><s>S</s></button>
+              <button class="tb-btn" data-md="highlight" title="Highlight (==text==)" style="color:var(--amber);">HL</button>
+              <span class="tb-sep"></span>
+              <button class="tb-btn" data-md="h1" title="Heading 1">H1</button>
+              <button class="tb-btn" data-md="h2" title="Heading 2">H2</button>
+              <button class="tb-btn" data-md="h3" title="Heading 3">H3</button>
+              <span class="tb-sep"></span>
+              <button class="tb-btn" data-md="code" title="Inline Code">`code`</button>
+              <button class="tb-btn" data-md="codeblock" title="Code Block">```</button>
+              <button class="tb-btn" data-md="quote" title="Blockquote">&gt; Quote</button>
+              <span class="tb-sep"></span>
+              <button class="tb-btn" data-md="ul" title="Bullet List">• List</button>
+              <button class="tb-btn" data-md="task" title="Task Checkbox">[ ] Task</button>
+              <button class="tb-btn" data-md="link" title="Insert Link">Link</button>
+              <button class="tb-btn" data-md="media" title="Embed Image / Audio / Video">Media</button>
+              <button class="tb-btn" data-md="vaultfile" title="Insert or Mention Uploaded File">Vault File</button>
+              <button class="tb-btn" data-md="center" title="Center Block (<c>...</c>)">&lt;c&gt; Center</button>
+              <button class="tb-btn" data-md="table" title="Insert Table">Table</button>
+            </div>
+
+            <div class="editor-body mode-split" id="editorBody">
+              <textarea class="markdown-textarea" id="noteContentTextarea" placeholder="Start writing in Markdown..."></textarea>
+              <div class="preview-surface" id="notePreviewSurface"></div>
+            </div>
+
+            <div class="editor-statusbar">
+              <span id="saveStatusText">Saved locally</span>
+              <span id="editorStatsText">0 words · 0 chars</span>
+              <span id="fileNameText"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── CALENDAR SECTION ──────────────────────────────────────────────── -->
+      <section class="view-section" id="section-calendar">
+        <div class="section-container">
+          <div class="calendar-main">
+            <div class="section-header">
+              <h1 class="section-title" id="calMonthTitle">Calendar</h1>
+              <div class="cal-controls">
+                <button class="secondary-btn" id="btnCalPrev">◀ Prev</button>
+                <button class="secondary-btn" id="btnCalToday">Today</button>
+                <button class="secondary-btn" id="btnCalNext">Next ▶</button>
+                <button class="primary-btn" id="btnAddEvent">+ Add Event</button>
+              </div>
+            </div>
+            <div class="cal-weekdays">
+              <div class="cal-weekday">Mon</div>
+              <div class="cal-weekday">Tue</div>
+              <div class="cal-weekday">Wed</div>
+              <div class="cal-weekday">Thu</div>
+              <div class="cal-weekday">Fri</div>
+              <div class="cal-weekday">Sat</div>
+              <div class="cal-weekday">Sun</div>
+            </div>
+            <div class="cal-grid" id="calGrid"></div>
+          </div>
+
+          <aside class="cal-side">
+            <div class="list-title-row">
+              <h2 class="section-title" style="font-size: 16px;" id="calSelectedDateTitle">Selected Day</h2>
+              <button class="secondary-btn" id="btnNewDailyNote">+ Daily Note</button>
+            </div>
+
+            <div>
+              <div class="sidebar-group-header" style="padding: 0;"><span>Events &amp; Reminders</span></div>
+              <div class="day-card-list" id="calDayEventsList" style="margin-top: 8px;"></div>
+            </div>
+
+            <div>
+              <div class="sidebar-group-header" style="padding: 0;"><span>Upcoming Events (Nearest)</span></div>
+              <div class="day-card-list" id="calUpcomingList" style="margin-top: 8px;"></div>
+            </div>
+
+            <div>
+              <div class="sidebar-group-header" style="padding: 0;"><span>Notes on this Day</span></div>
+              <div class="day-card-list" id="calDayNotesList" style="margin-top: 8px;"></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ── HABIT TRACKER SECTION ─────────────────────────────────────────── -->
+      <section class="view-section" id="section-habits">
+        <div class="habits-main">
+          <div class="section-header" style="margin-bottom: 0;">
+            <div>
+              <h1 class="section-title">Habit Tracker</h1>
+              <p style="color: var(--text-muted); font-size: 13px; margin-top: 2px;">Track daily consistency and build streaks — 100% offline.</p>
+            </div>
+            <div class="cal-controls">
+              <button class="secondary-btn" id="btnHabitPrevWeek">◀ Prev 7d</button>
+              <button class="secondary-btn" id="btnHabitThisWeek">Latest (Today)</button>
+              <button class="secondary-btn" id="btnHabitNextWeek">Next 7d ▶</button>
+              <button class="primary-btn" id="btnAddHabit">+ New Habit</button>
+            </div>
+          </div>
+
+          <div class="habit-stats-row" id="habitStatsRow"></div>
+
+          <div class="habit-matrix-card">
+            <table class="habit-table" id="habitTable"></table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── ENCRYPTED VAULT SECTION ──────────────────────────────────────── -->
+      <section class="view-section" id="section-encrypted">
+        <div class="vault-lock-screen" id="vaultLockScreen">
+          <div class="vault-card">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span style="font-size:24px;">🔒</span>
+              <div>
+                <h2 class="section-title" style="font-size:18px;" id="vaultLockTitle">Encrypted Vault</h2>
+                <p style="font-size:12.5px;color:var(--text-muted);" id="vaultLockSubtitle">AES-256-GCM encrypted notes, 100% offline.</p>
+              </div>
+            </div>
+
+            <div id="vaultSetupBox" style="display:none; flex-direction:column; gap:10px;">
+              <div class="form-group">
+                <label class="form-label">Create Vault Password</label>
+                <input type="password" class="form-input" id="vaultSetupPass1" placeholder="Enter password..." />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Confirm Password</label>
+                <input type="password" class="form-input" id="vaultSetupPass2" placeholder="Confirm password..." />
+              </div>
+              <button class="primary-btn" id="btnVaultSetup" style="justify-content:center;">Set Password &amp; Unlock</button>
+            </div>
+
+            <div id="vaultUnlockBox" style="display:none; flex-direction:column; gap:10px;">
+              <div class="form-group">
+                <label class="form-label">Vault Password</label>
+                <input type="password" class="form-input" id="vaultUnlockPass" placeholder="Enter password to unlock..." />
+              </div>
+              <button class="primary-btn" id="btnVaultUnlock" style="justify-content:center;">Unlock Encrypted Notes</button>
+              <button class="secondary-btn" id="btnVaultOpenSettings" style="justify-content:center; font-size:12px;">Forgot password? Reset in Settings</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="vaultUnlockedView" style="display:none; width:100%; height:100%;">
+          <div class="notes-list-pane">
+            <div class="list-header">
+              <div class="list-title-row">
+                <span class="list-title">🔒 Encrypted</span>
+                <div style="display:flex;gap:6px;">
+                  <button class="secondary-btn" id="btnLockVault" title="Lock Vault">Lock</button>
+                  <button class="primary-btn" id="btnNewEncNote">+ New</button>
+                </div>
+              </div>
+            </div>
+            <div class="notes-scroll" id="encNotesList"></div>
+          </div>
+
+          <div class="editor-pane">
+            <div class="empty-state" id="encEmptyState" style="display:none;">
+              <h3>No Encrypted Note Selected</h3>
+              <p>Create a private note encrypted with AES-256-GCM.</p>
+              <button class="primary-btn" id="btnEncEmptyNew">+ Create Encrypted Note</button>
+            </div>
+
+            <div id="encEditorActive" style="display:flex; flex-direction:column; height:100%;">
+              <div class="editor-topbar">
+                <div class="editor-topbar-left">
+                  <div class="mode-segmented" id="encModeGroup">
+                    <button class="mode-btn active" data-enc-mode="split">Split</button>
+                    <button class="mode-btn" data-enc-mode="edit">Edit</button>
+                    <button class="mode-btn" data-enc-mode="preview">Preview</button>
+                  </div>
+                </div>
+                <div class="editor-actions">
+                  <button class="icon-btn" id="btnCopyEncNote" title="Copy Encrypted Note">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  </button>
+                  <button class="icon-btn" id="btnDeleteEncNote" title="Delete Encrypted Note">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                  </button>
+                </div>
+              </div>
+              <div class="note-header-meta">
+                <input type="text" class="note-title-input" id="encTitleInput" placeholder="Encrypted note title..." />
+              </div>
+              <div class="md-toolbar" id="encMdToolbar">
+                <button class="tb-btn" data-md="bold" title="Bold">B</button>
+                <button class="tb-btn" data-md="italic" title="Italic"><em>I</em></button>
+                <button class="tb-btn" data-md="strike" title="Strikethrough"><s>S</s></button>
+                <button class="tb-btn" data-md="highlight" title="Highlight" style="color:var(--amber);">HL</button>
+                <span class="tb-sep"></span>
+                <button class="tb-btn" data-md="h1">H1</button>
+                <button class="tb-btn" data-md="h2">H2</button>
+                <button class="tb-btn" data-md="h3">H3</button>
+                <span class="tb-sep"></span>
+                <button class="tb-btn" data-md="code">`code`</button>
+                <button class="tb-btn" data-md="codeblock">```</button>
+                <button class="tb-btn" data-md="quote">&gt; Quote</button>
+                <span class="tb-sep"></span>
+                <button class="tb-btn" data-md="ul">• List</button>
+                <button class="tb-btn" data-md="task">[ ] Task</button>
+                <button class="tb-btn" data-md="link">Link</button>
+                <button class="tb-btn" data-md="encfile" title="Upload &amp; Encrypt Image/Video/Audio">🔒 Media</button>
+                <button class="tb-btn" data-md="vaultfile">Vault File</button>
+                <button class="tb-btn" data-md="center">&lt;c&gt; Center</button>
+                <button class="tb-btn" data-md="table">Table</button>
+              </div>
+              <div class="editor-body mode-split" id="encEditorBody">
+                <textarea class="markdown-textarea" id="encContentTextarea" placeholder="Write encrypted Markdown..."></textarea>
+                <div class="preview-surface" id="encPreviewSurface"></div>
+              </div>
+              <div class="editor-statusbar">
+                <span id="encSaveStatus">Encrypted (AES-256-GCM)</span>
+                <span id="encStatsText">0 words</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── AI CHAT SECTION ──────────────────────────────────────────────── -->
+      <section class="view-section" id="section-chat">
+        <aside class="chat-sidebar">
+          <div class="list-header">
+            <div class="list-title-row">
+              <span class="list-title">💬 Chat History</span>
+              <button class="primary-btn" id="btnNewChat">+ New</button>
+            </div>
+          </div>
+          <div class="notes-scroll" id="chatHistoryList"></div>
+        </aside>
+
+        <div class="chat-main">
+          <div class="editor-topbar">
+            <div class="editor-topbar-left">
+              <span style="font-size:12px;color:var(--text-muted);font-weight:600;" id="chatProviderBadge">Ollama</span>
+              <select class="folder-select" id="chatModelSelect" style="min-width:190px;"></select>
+              <button class="secondary-btn" id="btnRefreshModels" title="Refresh available models">↻ Models</button>
+            </div>
+            <div class="editor-actions">
+              <button class="secondary-btn" id="btnExportChatMd" title="Export chat as Markdown">Export .md</button>
+              <button class="secondary-btn" id="btnOpenAiSettings" title="AI &amp; Ollama Settings">AI Settings</button>
+            </div>
+          </div>
+
+          <div class="chat-messages" id="chatMessagesContainer"></div>
+
+          <div class="chat-composer">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <label style="font-size:11.5px;color:var(--text-muted);">Attach note / folder context:</label>
+                <select class="folder-select" id="chatContextNoteSelect" style="max-width:260px;font-size:11.5px;">
+                  <option value="">None</option>
+                </select>
+              </div>
+              <span style="font-size:11.5px;color:var(--text-muted);" id="chatStatusText">Ready</span>
+            </div>
+            <div class="chat-composer-row">
+              <textarea class="chat-input" id="chatPromptInput" rows="2" placeholder="Ask Ollama or create a mini web app... (Enter to send, Shift+Enter for newline)"></textarea>
+              <button class="primary-btn" id="btnSendChat" style="height:44px;padding:0 18px;">Send</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── MINI APPS SECTION ────────────────────────────────────────────── -->
+      <section class="view-section" id="section-apps">
+        <div class="habits-main" id="appsGalleryView">
+          <div class="section-header" style="margin-bottom:0;">
+            <div>
+              <h1 class="section-title">Mini Apps</h1>
+              <p style="color:var(--text-muted);font-size:13px;margin-top:2px;">Run local HTML/CSS/JS web apps created with AI, pasted code, or uploaded files.</p>
+            </div>
+            <div class="cal-controls">
+              <button class="secondary-btn" id="btnUploadAppFolder">📁 Upload App Folder</button>
+              <button class="secondary-btn" id="btnUploadAppFiles">↑ Upload Files</button>
+              <button class="primary-btn" id="btnNewApp">+ New App</button>
+            </div>
+          </div>
+          <div class="apps-grid" id="appsGrid"></div>
+        </div>
+
+        <div class="app-runner-wrap" id="appRunnerView" style="display:none;">
+          <div class="editor-topbar">
+            <div class="editor-topbar-left">
+              <button class="secondary-btn" id="btnBackToApps">◀ Back to Apps</button>
+              <span style="font-weight:700;font-size:15px;" id="runningAppTitle">App</span>
+            </div>
+            <div class="editor-actions">
+              <button class="primary-btn" id="btnSaveRunningTempApp" style="display:none;">Save to Apps</button>
+              <button class="secondary-btn" id="btnReloadApp">↻ Reload</button>
+              <button class="secondary-btn" id="btnEditRunningApp">✎ Edit Code</button>
+            </div>
+          </div>
+          <iframe class="app-runner-frame" id="appRunnerFrame" sandbox="allow-scripts allow-same-origin allow-forms allow-modals allow-downloads"></iframe>
+        </div>
+      </section>
+
+      <!-- ── FILES SECTION ────────────────────────────────────────────────── -->
+      <section class="view-section" id="section-files">
+        <div class="notes-list-pane" style="width: 320px;">
+          <div class="list-header">
+            <div class="list-title-row">
+              <span class="list-title">🗂️ Files Vault</span>
+              <div style="display:flex;gap:6px;">
+                <button class="secondary-btn" id="btnNewFileFolder" title="New File Folder">+ Folder</button>
+                <button class="primary-btn" id="btnUploadFiles">+ Upload</button>
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+              <select class="folder-select" id="fileFolderFilter" title="Filter by folder"></select>
+              <select class="folder-select" id="fileTagFilter" title="Filter by tag"></select>
+            </div>
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="text" class="search-input" id="fileSearchInput" placeholder="Filter files..." />
+            </div>
+          </div>
+          <div class="notes-scroll" id="filesListContainer"></div>
+        </div>
+
+        <div class="file-preview-pane">
+          <div class="empty-state" id="fileEmptyState">
+            <h3>No File Selected</h3>
+            <p>Upload PDFs, images, audio, video, or documents to store them privately in your local <code>files/</code> folder.</p>
+            <button class="primary-btn" id="btnEmptyUploadFiles">+ Upload Files</button>
+          </div>
+          <div id="fileActiveView" style="display:none; flex-direction:column; height:100%;">
+            <div class="editor-topbar">
+              <div class="editor-topbar-left">
+                <span style="font-weight:700;font-size:14.5px;" id="activeFileName">file.pdf</span>
+                <span style="font-size:12px;color:var(--text-muted);" id="activeFileMeta"></span>
+              </div>
+              <div class="editor-actions">
+                <select class="folder-select" id="activeFileFolderSelect" title="Move to folder"></select>
+                <button class="secondary-btn" id="btnRenameFile">Rename</button>
+                <button class="secondary-btn" id="btnDownloadFile">↓ Download</button>
+                <button class="danger-btn" id="btnDeleteFile">Delete</button>
+              </div>
+            </div>
+            <div class="labels-bar" id="activeFileTagsBar" style="padding:8px 16px;border-bottom:1px solid var(--border-subtle);background:var(--bg-list);">
+              <input type="text" class="label-add-input" id="addFileTagInput" placeholder="+ Add file tag (Enter)" />
+            </div>
+            <div class="file-preview-body" id="filePreviewBody"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Quick Open Modal (Ctrl+K) -->
+  <div class="modal-backdrop" id="quickOpenModal">
+    <div class="modal-card quick-open-card">
+      <input type="text" class="form-input" id="quickOpenInput" placeholder="Jump to note, folder, or section..." />
+      <div class="quick-results" id="quickOpenResults"></div>
+    </div>
+  </div>
+
+  <!-- Event Modal -->
+  <div class="modal-backdrop" id="eventModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title" id="eventModalTitle">New Event</h3>
+        <button class="icon-btn" data-close-modal="eventModal">✕</button>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Title</label>
+        <input type="text" class="form-input" id="evTitleInput" placeholder="Meeting, deadline, reminder..." />
+      </div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+        <div class="form-group">
+          <label class="form-label">Date</label>
+          <input type="date" class="form-input" id="evDateInput" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Time (optional)</label>
+          <input type="time" class="form-input" id="evTimeInput" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Repeat</label>
+        <select class="form-input" id="evRepeatSelect">
+          <option value="none">Does not repeat</option>
+          <option value="weekly">Weekly (pick days)</option>
+          <option value="monthly">Monthly (same day each month)</option>
+        </select>
+      </div>
+      <div class="form-group" id="evWeekdayGroup" style="display: none;">
+        <label class="form-label">Repeat on days</label>
+        <div class="weekday-picker" id="evWeekdayPicker">
+          <button type="button" class="weekday-pill" data-wd="0">Mon</button>
+          <button type="button" class="weekday-pill" data-wd="1">Tue</button>
+          <button type="button" class="weekday-pill" data-wd="2">Wed</button>
+          <button type="button" class="weekday-pill" data-wd="3">Thu</button>
+          <button type="button" class="weekday-pill" data-wd="4">Fri</button>
+          <button type="button" class="weekday-pill" data-wd="5">Sat</button>
+          <button type="button" class="weekday-pill" data-wd="6">Sun</button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Color</label>
+        <input type="color" class="form-input" id="evColorInput" value="#7c85ff" style="height: 38px; padding: 3px;" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Notes</label>
+        <textarea class="form-input" id="evNotesInput" rows="3" placeholder="Optional details..."></textarea>
+      </div>
+      <div class="modal-footer">
+        <button class="secondary-btn" data-close-modal="eventModal">Cancel</button>
+        <button class="primary-btn" id="btnSaveEvent">Save Event</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Habit Modal -->
+  <div class="modal-backdrop" id="habitModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title" id="habitModalTitle">New Habit</h3>
+        <button class="icon-btn" data-close-modal="habitModal">✕</button>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Habit Name</label>
+        <input type="text" class="form-input" id="habitNameInput" placeholder="e.g., Morning Meditation" />
+      </div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px;">
+        <div class="form-group">
+          <label class="form-label">Icon</label>
+          <input type="text" class="form-input" id="habitIconInput" value="✨" maxlength="4" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Target / Week</label>
+          <input type="number" class="form-input" id="habitTargetInput" value="7" min="1" max="7" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Color</label>
+          <input type="color" class="form-input" id="habitColorInput" value="#34d399" style="height: 38px; padding: 3px;" />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="secondary-btn" data-close-modal="habitModal">Cancel</button>
+        <button class="primary-btn" id="btnSaveHabit">Save Habit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">Settings &amp; Local Vault</h3>
+        <div style="display:flex;align-items:center;gap:4px;">
+          <button class="icon-btn" id="btnOpenGithub" title="GitHub: https://github.com/rooki-byte/Folio-Note">
+            <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+          </button>
+          <button class="icon-btn" data-close-modal="settingsModal">✕</button>
+        </div>
+      </div>
+      <div style="background: var(--emerald-soft); color: var(--emerald); padding: 10px 12px; border-radius: 8px; font-size: 12.5px;">
+        <strong>100% Offline &amp; Private:</strong> Zero network requests. All notes are stored as plain <code>.md</code> files on your drive.
+      </div>
+      <div class="form-group">
+        <label class="form-label">Theme</label>
+        <select class="form-input" id="settingThemeSelect">
+          <option value="dark">Obsidian Indigo (Default Dark)</option>
+          <option value="midnight">Midnight Emerald (Dark)</option>
+          <option value="crimson">Carbon Rose (Dark)</option>
+          <option value="amber">Warm Slate Amber (Dark)</option>
+          <option value="nord">Nordic Frost (Dark)</option>
+          <option value="light">Clean Light</option>
+        </select>
+      </div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+        <div class="form-group">
+          <label class="form-label">Editor Font Size (px)</label>
+          <input type="number" class="form-input" id="settingFontSize" min="12" max="24" value="15" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Preview Font Size (px)</label>
+          <input type="number" class="form-input" id="settingPreviewFontSize" min="12" max="26" value="15" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Local Vault Folder</label>
+        <input type="text" class="form-input" id="settingVaultPath" readonly />
+        <div style="display: flex; gap: 8px; margin-top: 4px;">
+          <button class="secondary-btn" id="btnChangeVault">Change Folder...</button>
+          <button class="secondary-btn" id="btnOpenVaultExplorer">Open in Explorer</button>
+        </div>
+      </div>
+      <div class="form-group" style="border-top: 1px solid var(--border); padding-top: 12px;">
+        <label class="form-label">AI &amp; Ollama Settings</label>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+          <select class="form-input" id="settingAiProvider">
+            <option value="ollama">Ollama (Local, Default)</option>
+            <option value="openai">OpenAI (Optional)</option>
+            <option value="anthropic">Anthropic Claude (Optional)</option>
+            <option value="gemini">Google Gemini (Optional)</option>
+            <option value="custom">Custom OpenAI-Compatible</option>
+          </select>
+          <input type="text" class="form-input" id="settingOllamaUrl" placeholder="http://localhost:11434" />
+        </div>
+        <div id="aiExtraFields" style="display:none; flex-direction:column; gap:8px; margin-top:6px;">
+          <input type="password" class="form-input" id="settingAiApiKey" placeholder="API Key (stored locally)" />
+          <input type="text" class="form-input" id="settingCustomAiUrl" placeholder="Custom Base URL (e.g. http://localhost:1234/v1)" style="display:none;" />
+          <input type="text" class="form-input" id="settingCustomAiModel" placeholder="Default model name" style="display:none;" />
+        </div>
+        <textarea class="form-input" id="settingSystemPrompt" rows="2" placeholder="System prompt..." style="margin-top:6px;"></textarea>
+        <div style="display:flex; gap:8px; margin-top:6px;">
+          <button class="danger-btn" id="btnDeleteAllChats">Delete All Chats</button>
+        </div>
+      </div>
+      <div class="form-group" style="border-top: 1px solid var(--border); padding-top: 12px;">
+        <label class="form-label">Tab Sections (Enable / Disable &amp; Order — or drag icons on left bar)</label>
+        <div class="tab-mgr-list" id="tabManagerList"></div>
+      </div>
+      <div class="form-group" style="border-top: 1px solid var(--border); padding-top: 12px;">
+        <label class="form-label">Encrypted Vault Security</label>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button class="secondary-btn" id="btnChangeVaultPass">Set / Change Password</button>
+          <button class="danger-btn" id="btnStartResetVault">Reset Encrypted Vault...</button>
+        </div>
+      </div>
+      <div class="modal-footer" style="justify-content: space-between; align-items: center;">
+        <button class="secondary-btn" id="btnOpenGithubFooter" title="https://github.com/rooki-byte/Folio-Note">
+          <svg viewBox="0 0 24 24" fill="currentColor" stroke="none" style="width:15px;height:15px;"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+          GitHub
+        </button>
+        <button class="primary-btn" data-close-modal="settingsModal">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 15-Second Countdown Reset Encrypted Vault Modal -->
+  <div class="modal-backdrop" id="resetVaultModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title" style="color: var(--rose);">Reset Encrypted Vault</h3>
+        <button class="icon-btn" data-close-modal="resetVaultModal">✕</button>
+      </div>
+      <p style="font-size: 13px; color: var(--text-secondary); line-height: 1.5;">
+        This will <strong>permanently delete all encrypted notes</strong> and remove your vault password. This action cannot be undone.
+      </p>
+      <div class="countdown-box" id="resetCountdownText">Please wait 15s before confirming...</div>
+      <div class="modal-footer">
+        <button class="secondary-btn" data-close-modal="resetVaultModal">Cancel</button>
+        <button class="danger-btn" id="btnConfirmResetVault" disabled>Delete All Encrypted Notes (15s)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Save AI Answer to Notes Modal -->
+  <div class="modal-backdrop" id="saveToNotesModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">Save Answer to Notes</h3>
+        <button class="icon-btn" data-close-modal="saveToNotesModal">✕</button>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Note Title</label>
+        <input type="text" class="form-input" id="saveToNoteTitle" placeholder="Title..." />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Destination</label>
+        <select class="form-input" id="saveToNoteDest"></select>
+      </div>
+      <div class="modal-footer">
+        <button class="secondary-btn" data-close-modal="saveToNotesModal">Cancel</button>
+        <button class="primary-btn" id="btnConfirmSaveToNote">Save Note</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- App Editor Modal -->
+  <div class="modal-backdrop" id="appEditorModal">
+    <div class="modal-card" style="max-width:860px;">
+      <div class="modal-header">
+        <h3 class="modal-title" id="appModalTitle">New Mini App</h3>
+        <button class="icon-btn" data-close-modal="appEditorModal">✕</button>
+      </div>
+      <div style="display:grid; grid-template-columns:80px 1fr; gap:10px;">
+        <div class="form-group">
+          <label class="form-label">Emoji</label>
+          <input type="text" class="form-input" id="appEmojiInput" value="🚀" maxlength="4" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">App Title</label>
+          <input type="text" class="form-input" id="appTitleInput" placeholder="e.g., Unit Converter" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Short Description</label>
+        <input type="text" class="form-input" id="appDescInput" placeholder="What does this app do?" />
+      </div>
+      <div class="form-group">
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <label class="form-label">HTML / CSS / JS Code (single-file HTML)</label>
+          <button type="button" class="secondary-btn" id="btnModalUploadAppFiles" style="padding:3px 9px;font-size:11.5px;">↑ Load from Files</button>
+        </div>
+        <textarea class="form-input" id="appHtmlInput" rows="14" style="font-family:var(--font-mono);font-size:13px;" placeholder="Paste full HTML (with <style> and <script>) or upload files..."></textarea>
+      </div>
+      <div class="form-group" id="appFilesSection" style="display:none;">
+        <label class="form-label">App Folder Files (JSON, Images, .sw, JS, CSS, etc.)</label>
+        <div id="appFilesList" style="display:flex;flex-wrap:wrap;gap:6px;max-height:90px;overflow-y:auto;"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="secondary-btn" data-close-modal="appEditorModal">Cancel</button>
+        <button class="primary-btn" id="btnSaveApp">Save App</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- First Launch Choose Data Folder Modal -->
+  <div class="modal-backdrop" id="firstLaunchModal">
+    <div class="modal-card" style="max-width:500px;">
+      <div class="modal-header">
+        <h3 class="modal-title">Welcome to FolioNote</h3>
+      </div>
+      <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.55;">
+        Choose where FolioNote should store your 100% offline notes, encrypted vault, files, calendar, and mini-apps.
+      </p>
+      <div class="form-group">
+        <label class="form-label">Storage Folder</label>
+        <input type="text" class="form-input" id="firstLaunchPathInput" readonly />
+      </div>
+      <div class="modal-footer" style="justify-content:space-between;">
+        <button class="secondary-btn" id="btnFirstLaunchChoose">Choose Custom Folder...</button>
+        <button class="primary-btn" id="btnFirstLaunchDefault">Use This Folder</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Vault File Picker Modal (Embed Media or Mention File in Note) -->
+  <div class="modal-backdrop" id="pickVaultFileModal">
+    <div class="modal-card" style="max-width:560px;">
+      <div class="modal-header">
+        <h3 class="modal-title">Insert from Files Vault</h3>
+        <button class="icon-btn" data-close-modal="pickVaultFileModal">✕</button>
+      </div>
+      <input type="text" class="form-input" id="vaultFileSearchInput" placeholder="Search uploaded files..." />
+      <div class="quick-results" id="vaultFilePickerList"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="markdown.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
